@@ -1,0 +1,16 @@
+[Unit]
+Description=MycoScan Vision AI - Raspberry Pi Mold Detector & GPIO Controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/mold-vision-ai
+Environment=NODE_ENV=production
+ExecStart=/bin/bash /home/pi/mold-vision-ai/raspberry_pi/start_rpi.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
